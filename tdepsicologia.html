@@ -1,0 +1,303 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>3D + Mapas Mentais</title>
+<link href="https://fonts.googleapis.com/css2?family=Patrick+Hand&display=swap" rel="stylesheet">
+<style>
+html, body { margin:0; padding:0; height:100%; width:100%; overflow:hidden; font-family: Arial,sans-serif; }
+.sketchfab-embed-wrapper { display:flex; flex-direction:column; width:100%; height:100vh; position:relative; }
+iframe { flex:1; width:100%; border:none; overflow:hidden; display:none; position:relative; z-index:1; }
+.menu-bar { display:flex; gap:8px; background:#1b3d7a; padding:10px; height:60px; min-height:50px; overflow-x:auto; -webkit-overflow-scrolling:touch; cursor:grab; user-select:none; box-sizing:border-box; position:fixed; bottom:0; left:0; right:0; z-index:9999; }
+.menu-btn { background:#3c74c8; border:none; color:white; font-size:14px; font-weight:500; border-radius:4px; cursor:pointer; transition:0.2s; flex:1 1 0; min-width:120px; height:100%; padding:0 16px; }
+.menu-btn:hover { background:#255bb5; }
+.menu-btn:active { background:#1d4a94; }
+.loading-overlay { position:absolute; top:0; left:0; right:0; bottom:0; background:rgba(27,61,122,0.85); display:flex; align-items:center; justify-content:center; color:white; font-size:18px; font-weight:bold; z-index:10; display:none; }
+.spinner { border:4px solid rgba(255,255,255,0.3); border-top:4px solid #fff; border-radius:50%; width:40px; height:40px; animation:spin 1s linear infinite; margin-right:10px; }
+@keyframes spin { from{transform:rotate(0deg);} to{transform:rotate(360deg);} }
+/* Mapas mentais estilo caderno */
+#mapaMental,#mapaIntroducao,#mapaPericia,#mapaAdocao,#mapaProcessos,#mapaPaternidade,#mapaInterdicao,#mapaEquipe { display:none; flex:1; padding:40px 20px; overflow:auto; text-align:center; font-family:"Patrick Hand", cursive; background:repeating-linear-gradient(to bottom,#fdfdfd,#fdfdfd 34px,#a0c4ff 35px); background-size:100% 36px; position:relative; }
+#mapaMental::before,#mapaIntroducao::before,#mapaPericia::before,#mapaAdocao::before,#mapaProcessos::before,#mapaPaternidade::before,#mapaInterdicao::before,#mapaEquipe::before { content:""; position:absolute; top:0; bottom:0; left:60px; width:2px; background:#ff6b6b; }
+.node { display:inline-block; padding:12px 18px; margin:12px; background:rgba(255,255,255,0.9); color:#000; border-radius:6px; border:1px solid #333; font-weight:normal; font-size:28px; box-shadow:2px 2px 0 rgba(0,0,0,0.2); font-family:"Patrick Hand",cursive; position:relative; }
+.node::before { content:""; position:absolute; top:-20px; left:50%; transform:translateX(-50%); width:2px; height:20px; background:#333; display:none; }
+.node.child::before { display:block; }
+.connector { display:flex; justify-content:center; align-items:flex-start; position:relative; flex-wrap:wrap; }
+.connector::before { content:""; position:absolute; top:20px; left:0; right:0; height:2px; background:#333; z-index:-1; }
+</style>
+</head>
+<body>
+<div class="sketchfab-embed-wrapper">
+
+  <!-- Loading -->
+  <div id="loading" class="loading-overlay">
+    <div class="spinner" aria-hidden="true"></div> Carregando...
+  </div>
+
+  <!-- Viewer 3D -->
+  <iframe id="viewer3d" title="Modelo 3D"></iframe>
+
+  <!-- Mapas Mentais -->
+  <div id="mapaIntroducao">
+    <div class="node">📌 8.1 Introdução</div>
+    <div class="connector">
+      <div><div class="node child">Contribuições da psicologia jurídica</div></div>
+      <div><div class="node child">Ênfase em fatores emocionais e subjetivos</div></div>
+      <div>
+        <div class="node child">Transformações da família</div>
+        <div class="connector"><div class="node child">De patriarcal → conjugal moderna</div></div>
+      </div>
+      <div>
+        <div class="node child">Papel da família</div>
+        <div class="connector">
+          <div class="node child">Socialização</div>
+          <div class="node child">Transmissão de subjetividade e sentimentos</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div id="mapaPericia">
+    <div class="node">📌 8.2 Perícia e assistência técnica</div>
+    <div class="connector">
+      <div>
+        <div class="node child">Interface entre psicologia e direito</div>
+        <div class="connector">
+          <div class="node child">Guarda</div>
+          <div class="node child">Adoção</div>
+          <div class="node child">Disputas familiares</div>
+        </div>
+      </div>
+      <div>
+        <div class="node child">Psicodiagnóstico x perícia psicológica</div>
+        <div class="connector">
+          <div class="node child">Clínico: foco terapêutico</div>
+          <div class="node child">Judicial: auxiliar do juiz</div>
+        </div>
+      </div>
+      <div>
+        <div class="node child">Instrumentos</div>
+        <div class="connector">
+          <div class="node child">Entrevistas</div>
+          <div class="node child">Observação</div>
+          <div class="node child">Testes</div>
+          <div class="node child">Leitura dos autos</div>
+        </div>
+      </div>
+      <div>
+        <div class="node child">Função</div>
+        <div class="connector"><div class="node child">Subsídios técnicos para decisão judicial</div></div>
+      </div>
+    </div>
+  </div>
+
+  <div id="mapaProcessos">
+    <div class="node">📌 8.3 Processos de formação e rompimento do vínculo familiar</div>
+    <div class="connector">
+      <div><div class="node child">Família como núcleo essencial</div></div>
+      <div><div class="node child">Mudança nos arranjos familiares</div></div>
+      <div><div class="node child">Afetividade e convivência saudável</div></div>
+      <div><div class="node child">Responsabilidades parentais</div></div>
+      <div>
+        <div class="node child">8.3.1 Colusão</div>
+        <div class="connector">
+          <div class="node child">Comportamento oculto entre cônjuges</div>
+          <div class="node child">Afeta veracidade das informações</div>
+          <div class="node child">Atenção do psicólogo/perito</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div id="mapaMental">
+    <div class="node">📌 8.4 Casamento e Separação</div>
+    <div class="connector">
+      <div>
+        <div class="node child">8.4.1 Casamento</div>
+        <div class="connector">
+          <div class="node child">Vínculo formal</div>
+          <div class="node child">Direitos e deveres</div>
+          <div class="node child">Psicologia: conflitos</div>
+        </div>
+      </div>
+      <div>
+        <div class="node child">8.4.2 União Estável</div>
+        <div class="connector">
+          <div class="node child">Entidade familiar</div>
+          <div class="node child">Direitos semelhantes</div>
+          <div class="node child">Psicologia: vínculos</div>
+        </div>
+      </div>
+      <div>
+        <div class="node child">8.4.3 Dissolução</div>
+        <div class="connector">
+          <div class="node child">Separação e divórcio</div>
+          <div class="node child">Impactos: luto, disputas</div>
+        </div>
+      </div>
+      <div>
+        <div class="node child">8.4.4 Filhos</div>
+        <div class="connector">
+          <div class="node child">Guarda unilateral</div>
+          <div class="node child">Guarda compartilhada</div>
+          <div class="node child">Princípio: interesse da criança</div>
+        </div>
+      </div>
+      <div>
+        <div class="node child">8.4.5 Alienação Parental</div>
+        <div class="connector">
+          <div class="node child">Manipulação</div>
+          <div class="node child">Rompimento de vínculos</div>
+          <div class="node child">Crime em lei</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div id="mapaPaternidade">
+    <div class="node">📌 8.5 Paternidade e reconhecimento de filhos</div>
+    <div class="connector">
+      <div><div class="node child">Paternidade biológica x socioafetiva</div></div>
+      <div><div class="node child">Importância do vínculo afetivo além do genético</div></div>
+      <div><div class="node child">Exame de DNA: prova, mas não único critério</div></div>
+      <div><div class="node child">Deveres materiais e afetivos → ausência gera dano moral subjetivo</div></div>
+    </div>
+  </div>
+
+  <div id="mapaInterdicao">
+    <div class="node">📌 8.6 Interdição e Sucessões</div>
+    <div class="connector">
+      <div>
+        <div class="node child">Interdição</div>
+        <div class="connector">
+          <div class="node child">Incapacidade absoluta ou relativa para atos da vida civil</div>
+        </div>
+      </div>
+      <div>
+        <div class="node child">Curatela</div>
+        <div class="connector">
+          <div class="node child">Proteção de incapazes (ex.: transtornos mentais, vícios, prodigalidade)</div>
+        </div>
+      </div>
+      <div>
+        <div class="node child">Sucessões</div>
+        <div class="connector">
+          <div class="node child">Capacidade de testar depende de sanidade mental</div>
+        </div>
+      </div>
+      <div>
+        <div class="node child">Avaliação Psicológica</div>
+        <div class="connector">
+          <div class="node child">Importância para verificar discernimento</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div id="mapaAdocao">
+    <div class="node">📌 8.7 Adoção</div>
+    <div class="connector">
+      <div><div class="node child">Família como ambiente natural</div></div>
+      <div>
+        <div class="node child">Princípios</div>
+        <div class="connector">
+          <div class="node child">Felicidade</div>
+          <div class="node child">Amor</div>
+          <div class="node child">Compreensão</div>
+        </div>
+      </div>
+      <div>
+        <div class="node child">Proteção desde a vida intrauterina</div>
+        <div class="connector"><div class="node child">Direitos do nascituro</div></div>
+      </div>
+      <div>
+        <div class="node child">Multidisciplinaridade</div>
+        <div class="connector">
+          <div class="node child">Direito</div>
+          <div class="node child">Psicologia</div>
+          <div class="node child">Serviço social</div>
+        </div>
+      </div>
+      <div><div class="node child">Melhor interesse da criança</div></div>
+    </div>
+  </div>
+
+  <!-- Mapa Equipe -->
+  <div id="mapaEquipe">
+    <div class="node">📌 FUNDAMENTOS DA PSICOLOGIA</div>
+    <div class="connector">
+      <div><div class="node child">Eduardo Carlos Fonseca Silva</div></div>
+      <div><div class="node child">Anderson Barros</div></div>
+      <div><div class="node child">Daniel Rodrigues</div></div>
+      <div><div class="node child">Luis André</div></div>
+      <div><div class="node child">Thiago Da Silva</div></div>
+    </div>
+  </div>
+
+  <!-- Barra de Botões -->
+  <div class="menu-bar">
+
+    <button class="menu-btn" onclick="mostrarMapaEquipe()">Equipe</button>
+    <button class="menu-btn" onclick="mostrarMapaIntroducao()">Introdução</button>
+    <button class="menu-btn" onclick="mostrarMapaPericia()">Perícia e Assistência</button>
+    <button class="menu-btn" onclick="mostrarMapaProcessos()">Processos</button>
+    <button class="menu-btn" onclick="mostrarMapaMental()">Casamento e Separação</button>
+    <button class="menu-btn" onclick="mostrarMapaPaternidade()">Paternidade</button>
+    <button class="menu-btn" onclick="mostrarMapaInterdicao()">Interdição e Sucessões</button>
+    <button class="menu-btn" onclick="mostrarMapaAdocao()">Adoção</button>    
+    <button class="menu-btn" onclick="trocarModelo('7800eaecda7c4a58b9b63e0bd28a59b8')">Caixa de Skinner</button>
+    <button class="menu-btn" onclick="trocarModelo('cbd74fc8195e49129a3706ee2a4d48d4')">Reforço Positivo</button>
+    <button class="menu-btn" onclick="trocarModelo('5d4f7ecb79624e15aea09c1601a9a9cd')">Reforço Negativo</button>
+  </div>
+
+</div>
+
+<script src="https://static.sketchfab.com/api/sketchfab-viewer-1.12.1.js"></script>
+<script>
+const iframe = document.getElementById('viewer3d');
+const loading = document.getElementById('loading');
+
+// Funções para mostrar/ocultar mapas
+function esconderMapas(){
+  ['mapaIntroducao','mapaPericia','mapaProcessos','mapaMental','mapaPaternidade','mapaInterdicao','mapaAdocao','mapaEquipe'].forEach(id=>{
+    document.getElementById(id).style.display='none';
+  });
+  iframe.style.display='none';
+  loading.style.display='none';
+}
+
+function mostrarMapaIntroducao(){ esconderMapas(); document.getElementById('mapaIntroducao').style.display='block'; }
+function mostrarMapaPericia(){ esconderMapas(); document.getElementById('mapaPericia').style.display='block'; }
+function mostrarMapaProcessos(){ esconderMapas(); document.getElementById('mapaProcessos').style.display='block'; }
+function mostrarMapaMental(){ esconderMapas(); document.getElementById('mapaMental').style.display='block'; }
+function mostrarMapaPaternidade(){ esconderMapas(); document.getElementById('mapaPaternidade').style.display='block'; }
+function mostrarMapaInterdicao(){ esconderMapas(); document.getElementById('mapaInterdicao').style.display='block'; }
+function mostrarMapaAdocao(){ esconderMapas(); document.getElementById('mapaAdocao').style.display='block'; }
+function mostrarMapaEquipe(){ esconderMapas(); document.getElementById('mapaEquipe').style.display='block'; }
+
+// Trocar modelo 3D Sketchfab
+function trocarModelo(modelId){
+  esconderMapas();
+  iframe.style.display='block';
+  loading.style.display='flex';
+  let client = new Sketchfab(iframe);
+  client.init(modelId,{
+    autostart:1,
+    ui_infos:0,
+    ui_controls:1,
+    success:function(api){
+      api.start();
+      api.addEventListener('viewerready',()=>{ loading.style.display='none'; });
+    },
+    error:function(){
+      console.error('Erro ao carregar modelo');
+      loading.style.display='none';
+    }
+  });
+}
+
+// Inicializa com Introdução aberta
+mostrarMapaIntroducao();
+</script>
+</body>
+</html>
